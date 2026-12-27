@@ -29,6 +29,12 @@ public class Configuration : IPluginConfiguration
     public bool ShowDamage = true, ShowHealing = true;
     /// <summary>What the two lists show. The names are from when each one had a fixed job.</summary>
     public MeterKind DamageKind = MeterKind.Damage, HealingKind = MeterKind.Healing;
+    /// <summary>Hide the lists outside of dungeons, trials, raids and other duties.</summary>
+    public bool OnlyInDuty;
+    /// <summary>Hide the lists outside of fights.</summary>
+    public bool OnlyInCombat;
+    /// <summary>Hidden with the button or the command; only the button stays.</summary>
+    public bool Hidden;
     /// <summary>All fights added up instead of the newest one.</summary>
     public bool DamageOverall, HealingOverall;
     public float Scale = 1f;
@@ -50,6 +56,12 @@ public class Configuration : IPluginConfiguration
 
     /// <summary>The lists show made-up names. Never saved either.</summary>
     [JsonIgnore] public bool Trying;
+
+    public void ToggleHidden()
+    {
+        Hidden ^= true;
+        Save();
+    }
 
     public void Save() => Svc.PluginInterface.SavePluginConfig(this);
 }

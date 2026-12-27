@@ -8,7 +8,7 @@ namespace PookziMeter;
 /// <summary>One of the two lists. Its title opens a menu to pick what it shows.</summary>
 internal sealed class MeterFrame : HudFrame
 {
-    private const float HeaderHeight = 20f, BarHeight = 24f;
+    private const float HeaderHeight = 20f, BarHeight = 24f, ButtonWidth = 15f;
     public const int FewestRows = 3, MostRows = 8, UsualRows = 5;
     private const long RefreshMs = 400;
 
@@ -41,6 +41,8 @@ internal sealed class MeterFrame : HudFrame
     private bool sampleShown;
     private readonly MeterBreakdown breakdown = new();
     private readonly MeterMenu menu;
+    /// <summary>Opens the settings.</summary>
+    public Action? Options;
 
     public MeterFrame(Configuration config, MeterData data, ActFeed act, bool second, Placement place)
         : base(config, second ? "healing" : "damage", second ? "Second list" : "First list", place)
@@ -59,7 +61,11 @@ internal sealed class MeterFrame : HudFrame
 
     public override Vector2 Units => new(200f, HeaderHeight + BarHeight * Rows + 1f);
     protected override float Lift => BarHeight * (Rows - UsualRows) * 0.5f;
-    protected override bool ShouldShow => second ? Config.ShowHealing : Config.ShowDamage;
+    protected override bool ShouldShow => (second ? Config.ShowHealing : Config.ShowDamage) && (Samples ||
+        ((!Config.OnlyInDuty || MeterData.InDuty) && (!Config.OnlyInCombat || data.AroundFight) && (!Hidden || HasButton)));
+    /// <summary>The buttons are on the last one.</summary>
+    private bool HasButton => second || !Config.ShowHealing;
+    private bool Hidden => Config.Hidden && !Samples;
     private int Rows => Math.Clamp(Config.Rows, FewestRows, MostRows);
 
     /// <summary>Takes the mouse only while it is over the title, so the rows stay click-through.</summary>
@@ -70,7 +76,8 @@ internal sealed class MeterFrame : HudFrame
             var size = Units * Theme.Scale;
             var min = CentrePx - size * 0.5f;
             var m = ImGui.GetIO().MousePos;
-            return m.X >= min.X && m.X < min.X + size.X && m.Y >= min.Y && m.Y < min.Y + Px(HeaderHeight);
+            var left = Hidden ? min.X + size.X - Px(ButtonWidth) : min.X;
+            return m.X >= left && m.X < min.X + size.X && m.Y >= min.Y && m.Y < min.Y + Px(HeaderHeight);
         }
     }
 
@@ -81,6 +88,8 @@ internal sealed class MeterFrame : HudFrame
 
     protected override void DrawFrame(ImDrawListPtr dl, Vector2 min, Vector2 max)
     {
+        if (HasButton && !Samples) Buttons(dl, min, max);
+        if (Hidden) return;
         if (!Config.Moving) Header(min, max);
 
         var now = Environment.TickCount64;
@@ -95,7 +104,7 @@ internal sealed class MeterFrame : HudFrame
         var title = Shows.Title() + (Overall ? " Overall" : "");
         Theme.Text(dl, new Vector2(min.X + Px(3), y), title, 12, Theme.White);
         Arrow(dl, new Vector2(min.X + Px(11) + Theme.TextSize(title, 12).X, y));
-        Theme.Text(dl, new Vector2(max.X - Px(4), y), timer, 11, Theme.White, 1f);
+        Theme.Text(dl, new Vector2(max.X - Px(HasButton ? ButtonWidth * 2 + 2 : 4), y), timer, 11, Theme.White, 1f);
 
         for (var i = 0; i < rowCount; i++)
         {
@@ -132,7 +141,7 @@ internal sealed class MeterFrame : HudFrame
     private void Header(Vector2 min, Vector2 max)
     {
         ImGui.SetCursorScreenPos(min);
-        ImGui.InvisibleButton(buttonId, new Vector2(max.X - min.X, Px(HeaderHeight)),
+        ImGui.InvisibleButton(buttonId, new Vector2(max.X - min.X - (HasButton ? Px(ButtonWidth * 2) : 0), Px(HeaderHeight)),
             ImGuiButtonFlags.MouseButtonLeft | ImGuiButtonFlags.MouseButtonRight);
         if (ImGui.IsItemHovered()) ImGui.SetTooltip("Click to pick what this list shows");
         if (ImGui.IsItemClicked(ImGuiMouseButton.Left) || ImGui.IsItemClicked(ImGuiMouseButton.Right)) menu.Open();
@@ -149,6 +158,19 @@ internal sealed class MeterFrame : HudFrame
     {
         data.Reset();
         act.Reset();
+    }
+
+    /// <summary>The small buttons at the end of the title: the options, and hiding both lists or bringing them back.</summary>
+    private void Buttons(ImDrawListPtr dl, Vector2 min, Vector2 max)
+    {
+        var size = new Vector2(Px(ButtonWidth), Px(HeaderHeight));
+        var a = new Vector2(max.X - size.X, min.Y);
+        var hidden = Hidden;
+        if (MeterButton.Draw(dl, a, size, Px(1), buttonId + "_hide", hidden ? MeterIcon.Plus : MeterIcon.Minus,
+                hidden ? "Show the damage meter (/pmeter)" : "Hide the damage meter (/pmeter)")) Config.ToggleHidden();
+        if (hidden) return;
+        a.X -= size.X;
+        if (MeterButton.Draw(dl, a, size, Px(1), buttonId + "_options", MeterIcon.Cog, "Options")) Options?.Invoke();
     }
 
     /// <summary>The small mark behind the title that says it opens a menu.</summary>

@@ -16,7 +16,7 @@ internal sealed class Meter : IDisposable
     public IReadOnlyList<Window> Lists { get; }
     public SettingsWindow Settings { get; }
 
-    public Meter(Configuration config)
+    public Meter(Configuration config, System.Action? options = null)
     {
         Theme.UserScale = config.Scale;
         Theme.JobColors = config.JobColors;
@@ -30,6 +30,7 @@ internal sealed class Meter : IDisposable
         healing.Partner = damage;
         Lists = [damage, healing];
         Settings = new SettingsWindow(config, data, act, style, damage, healing);
+        damage.Options = healing.Options = options ?? Settings.Toggle;
 
         try
         {

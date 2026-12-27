@@ -32,6 +32,9 @@ internal sealed class SettingsWindow : Window
         ImGui.Checkbox("Move the lists (drag them, right-click one to put it back)", ref config.Moving);
         var changed = ImGui.Checkbox($"First list ({config.DamageKind.Title()})###first", ref config.ShowDamage);
         changed |= ImGui.Checkbox($"Second list ({config.HealingKind.Title()})###second", ref config.ShowHealing);
+        changed |= ImGui.Checkbox("Hide both (/pmeter, or the small button next to the time)", ref config.Hidden);
+        changed |= ImGui.Checkbox("Only show them inside duties", ref config.OnlyInDuty);
+        changed |= ImGui.Checkbox("Only show them in combat, and 20 seconds after", ref config.OnlyInCombat);
         changed |= ImGui.Checkbox("Link the two lists, so they move together", ref config.Linked);
         if (ImGui.SliderFloat("Size", ref config.Scale, 0.6f, 2f, "%.2f"))
             Theme.UserScale = config.Scale = Math.Clamp(config.Scale, 0.5f, 3f);

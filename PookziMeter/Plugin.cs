@@ -4,22 +4,25 @@ using Dalamud.Plugin;
 
 namespace PookziMeter;
 
-/// <summary>Damage Done and Healing Done for the party. Only reads; nothing is sent to the game or the internet.</summary>
+/// <summary>Damage, healing and more for the party. Only reads; nothing is sent to the game or the internet.</summary>
 public sealed class Plugin : IDalamudPlugin
 {
-    private const string Command = "/pookzimeter";
+    private const string Command = "/pookzimeter", HideCommand = "/pmeter";
 
     private readonly WindowSystem windows = new("PookziMeter");
     private readonly Meter meter;
+    private readonly Configuration config;
 
     public Plugin(IDalamudPluginInterface pluginInterface)
     {
         pluginInterface.Create<Svc>();
-        meter = new Meter(pluginInterface.GetPluginConfig() as Configuration ?? new Configuration());
+        config = pluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+        meter = new Meter(config);
 
         foreach (var list in meter.Lists) windows.AddWindow(list);
         windows.AddWindow(meter.Settings);
         Svc.Commands.AddHandler(Command, new CommandInfo((_, _) => meter.Settings.Toggle()) { HelpMessage = "Open the settings of the damage meter." });
+        Svc.Commands.AddHandler(HideCommand, new CommandInfo((_, _) => config.ToggleHidden()) { HelpMessage = "Hide or show the damage meter." });
         pluginInterface.UiBuilder.Draw += windows.Draw;
         pluginInterface.UiBuilder.OpenConfigUi += meter.Settings.Toggle;
         pluginInterface.UiBuilder.OpenMainUi += meter.Settings.Toggle;
@@ -31,6 +34,7 @@ public sealed class Plugin : IDalamudPlugin
         Svc.PluginInterface.UiBuilder.OpenConfigUi -= meter.Settings.Toggle;
         Svc.PluginInterface.UiBuilder.OpenMainUi -= meter.Settings.Toggle;
         Svc.Commands.RemoveHandler(Command);
+        Svc.Commands.RemoveHandler(HideCommand);
         windows.RemoveAllWindows();
         meter.Dispose();
     }

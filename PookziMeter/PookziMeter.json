@@ -2,7 +2,7 @@
   "Author": "Pookzi",
   "Name": "Pookzi's Damage Meter",
   "Punchline": "Damage, healing, damage taken and deaths in the style of a World of Warcraft interface.",
-  "Description": "Two small lists for your party, with shaded bars in the color of each job. Click a title to pick what it shows: damage done, healing done, damage taken, overhealing or deaths. Hold the mouse over a name for the details.\n\nShows the numbers from Advanced Combat Tracker while its OverlayPlugin WSServer is running. Without it, the plugin counts by itself and the numbers are approximate.\n\n/pookzimeter opens the settings, where you can move and resize the lists. You can also use a font and a bar texture from your own WoW addons. Only you see the lists.",
+  "Description": "Two small lists for your party, with shaded bars in the color of each job. Click a title to pick what it shows: damage done, healing done, damage taken, overhealing or deaths. Hold the mouse over a name for the details.\n\nShows the numbers from Advanced Combat Tracker while its OverlayPlugin WSServer is running. Without it, the plugin counts by itself and the numbers are approximate.\n\n/pookzimeter opens the settings, where you can move and resize the lists, or show them only inside duties or in combat. /pmeter hides or shows them. You can also use a font and a bar texture from your own WoW addons. Only you see the lists.",
   "Tags": [ "damage", "healing", "meter", "dps", "hps", "act", "ui" ],
   "RepoUrl": ""
 }

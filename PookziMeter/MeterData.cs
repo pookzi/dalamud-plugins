@@ -40,6 +40,7 @@ internal sealed unsafe class MeterData : IDisposable
     private const long GraceMs = 1500;   // short gaps in combat do not end the fight
     private const long PendingMs = 3000; // the opening hit can land before the combat flag
     private const long KillerMs = 10000; // an older hit is not what somebody died of
+    private const long LookMs = 20000;   // time to read the numbers after a fight
     private const int MaxQueue = 20000;
 
     private readonly ConcurrentQueue<Hit> queue = new();
@@ -66,6 +67,13 @@ internal sealed unsafe class MeterData : IDisposable
 
     /// <summary>Fight length, or all fights added up.</summary>
     public double Seconds(bool all) => ((all ? overallDoneMs : 0) + (all && !fighting ? 0 : lastCombat - start)) / 1000.0;
+
+    /// <summary>In a dungeon, trial, raid or anything else the game counts as a duty.</summary>
+    public static bool InDuty => Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56] || Svc.Condition[ConditionFlag.BoundByDuty95];
+
+    /// <summary>The party is fighting, or was a moment ago.</summary>
+    public bool AroundFight => Environment.TickCount64 < lookUntil;
+    private long lookUntil;
 
     public void Start()
     {
@@ -214,6 +222,7 @@ internal sealed unsafe class MeterData : IDisposable
                 checkDeaths = true;
             }
             var inCombat = partyInCombat || Svc.Condition[ConditionFlag.InCombat];
+            if (inCombat) lookUntil = now + LookMs;
             if (fighting)
             {
                 if (inCombat) lastCombat = now;
