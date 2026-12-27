@@ -20,3 +20,13 @@ Color pickers for the advanced dyes of **saved Glamourer designs**, the way you 
 - Glamourer has no official way for other plugins to change a saved design yet, so a Glamourer update can switch the panel off until Design Dyes is updated too. Your designs aren't changed when that happens. The settings window then shows a message to report.
 
 This is not made by the Glamourer team. Please report problems with Design Dyes here and not to them.
+
+## Quick Channels
+
+Type `/p` and a space, and you are in party chat. No Enter needed.
+
+- Works for all chat channels, with the short or the long command: `/p`, `/s`, `/a`, `/y`, `/sh`, `/fc`, `/l1` to `/l8`, `/cwl1` to `/cwl8`, `/n`, `/pt` and `/e`.
+- `/r` and a space answers the last person who whispered you.
+- `/t First Last@World` and a space whispers that person.
+- `/quickchannels` opens the settings.
+- It only switches channels. It never sends a message for you, and what you type isn't saved or sent anywhere.

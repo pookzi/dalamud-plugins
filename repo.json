@@ -25,5 +25,33 @@
     "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip"
+  },
+  {
+    "Author": "Pookzi",
+    "Name": "Quick Channels",
+    "InternalName": "QuickChannels",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "Switches the chat channel while you type, without pressing Enter first. Type /p and a space for party chat, /fc and a space for your free company, and so on. /r and a space answers the last person who whispered you.\n\nIt only switches channels and never sends a message for you.\n\n/quickchannels opens the settings.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
+    "Tags": [
+      "chat",
+      "channel",
+      "party",
+      "whisper",
+      "reply"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Type /p and a space, and you are in party chat.",
+    "AcceptsFeedback": true,
+    "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/QuickChannels/images/icon.png",
+    "LastUpdate": 1798340419,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/QuickChannels/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/QuickChannels/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/QuickChannels/latest.zip"
   }
 ]
