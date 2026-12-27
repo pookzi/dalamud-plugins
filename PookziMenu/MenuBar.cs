@@ -20,8 +20,10 @@ internal sealed class MenuBar : IDisposable
         var picker = new PickerWindow(menu);
         var buttons = new ButtonFrame(config, menu, place ?? ButtonFrame.UsualPlace);
         var panel = new PanelFrame(config, menu, buttons, picker.Show, options ?? (() => Settings!.Toggle()));
-        Windows = [buttons, panel, picker];
-        Settings = new SettingsWindow(config, picker, buttons, panel);
+        var food = new FoodReminder(config);
+        var pots = new PotsReminder(config);
+        Windows = [food.Frame, pots.Frame, buttons, panel, picker];
+        Settings = new SettingsWindow(config, picker, food, pots, buttons, panel, food.Frame, pots.Frame);
     }
 
     public void Dispose()

@@ -46,6 +46,17 @@ public class Configuration : IPluginConfiguration
     /// <summary>Null until the buttons are moved.</summary>
     public Placement? Place;
 
+    /// <summary>The two reminders.</summary>
+    public bool FoodReminder = true, PotReminder = true;
+    /// <summary>Also in old Extreme and Savage duties, below the highest level.</summary>
+    public bool OldDuties;
+    /// <summary>Remind when the food has this little left, or there are this few pots.</summary>
+    public int FoodMinutes = 10, PotsLow = 10;
+    /// <summary>By job: the food that was eaten last.</summary>
+    public Dictionary<uint, uint> LastFood = new();
+    /// <summary>Null until a reminder is moved.</summary>
+    public Placement? FoodPlace, PotsPlace;
+
     /// <summary>The buttons can be dragged. Never saved, so the game never starts that way.</summary>
     [JsonIgnore] public bool Moving;
 

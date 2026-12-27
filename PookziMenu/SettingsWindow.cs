@@ -9,15 +9,19 @@ internal sealed class SettingsWindow : Window
 {
     private readonly Configuration config;
     private readonly PickerWindow picker;
+    private readonly FoodReminder food;
+    private readonly PotsReminder pots;
     private readonly HudFrame[] frames;
 
-    public SettingsWindow(Configuration config, PickerWindow picker, params HudFrame[] frames)
+    public SettingsWindow(Configuration config, PickerWindow picker, FoodReminder food, PotsReminder pots, params HudFrame[] frames)
         : base("Pookzi's Menu Bar###pookzi_menu_settings")
     {
         this.config = config;
         this.picker = picker;
+        this.food = food;
+        this.pots = pots;
         this.frames = frames;
-        Size = new Vector2(440, 420);
+        Size = new Vector2(440, 680);
         SizeCondition = ImGuiCond.FirstUseEver;
     }
 
@@ -25,7 +29,7 @@ internal sealed class SettingsWindow : Window
 
     public override void Draw()
     {
-        ImGui.Checkbox("Move the buttons (drag them, right-click to put them back)", ref config.Moving);
+        ImGui.Checkbox("Move the buttons and reminders (drag them, right-click to put one back)", ref config.Moving);
         if (ImGui.SliderFloat("Size", ref config.Scale, 0.6f, 2f, "%.2f"))
             Theme.UserScale = config.Scale = Math.Clamp(config.Scale, 0.5f, 3f);
         var changed = ImGui.IsItemDeactivatedAfterEdit();
@@ -45,6 +49,9 @@ internal sealed class SettingsWindow : Window
         if (changed) config.Save();
 
         ImGui.Separator();
+        Reminders();
+
+        ImGui.Separator();
         if (ImGui.Button("Add things to the menu")) picker.Show(Group.Emotes);
         ImGui.TextWrapped("Your jobs are there already, one for every job you have a gear set for. For the rest, press the + in an open list, or drag something from the game onto a button. Right-click something in a list to take it out.");
         foreach (var f in frames)
@@ -53,5 +60,23 @@ internal sealed class SettingsWindow : Window
                 ImGui.TextWrapped($"{f.Label} stopped. Please report this:");
                 ImGui.TextWrapped(f.LastError);
             }
+    }
+
+    private void Reminders()
+    {
+        ImGui.TextDisabled("Reminders:");
+        var changed = ImGui.Checkbox("Food: in high-end duties, when you have none or it runs out soon", ref config.FoodReminder);
+        ImGui.SliderInt("Minutes left##food", ref config.FoodMinutes, 1, 30);
+        changed |= ImGui.IsItemDeactivatedAfterEdit();
+        changed |= ImGui.Checkbox("Pots: when you join a party, it fills up or you enter a high-end duty", ref config.PotReminder);
+        ImGui.SliderInt("Pots left##pots", ref config.PotsLow, 1, 50);
+        changed |= ImGui.IsItemDeactivatedAfterEdit();
+        changed |= ImGui.Checkbox("Also in old Extreme and Savage duties, below the highest level", ref config.OldDuties);
+        if (changed) config.Save();
+
+        if (ImGui.Button(food.TestLeft > 0 ? $"Stop ({food.TestLeft})###foodtest" : "Test food reminder###foodtest")) food.Test();
+        ImGui.SameLine();
+        if (ImGui.Button(pots.TestLeft > 0 ? $"Stop ({pots.TestLeft})###pottest" : "Test pot reminder###pottest")) pots.Test();
+        ImGui.TextWrapped("Click the food reminder to eat, also during a test (it eats for real). Right-click it for another food. Click the pot reminder to hide it; it never uses a pot.");
     }
 }

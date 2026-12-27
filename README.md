@@ -31,6 +31,15 @@ Type `/p` and a space, and you are in party chat. No Enter needed.
 - `/quickchannels` opens the settings.
 - It only switches channels. It never sends a message for you, and what you type isn't saved or sent anywhere.
 
+## Pookzi's Menu Bar
+
+Six small buttons for your jobs, emotes, mounts, items, travel and everything else, plus two reminders.
+
+- Your jobs are filled in from your gear sets. For the other lists, press **+** or drag something onto a button. Right-click something to take it out.
+- **Food reminder:** shows in high-end duties (Extreme, Savage, Ultimate and the like) when you have no food or it runs out soon. Click it to eat, right-click it for another food.
+- **Pot reminder:** shows when you have few or no pots for your job: when you join a party, when it fills up and when you enter a high-end duty. Click it to hide it.
+- `/pookzimenu` opens the settings, where you can move and resize everything, test the reminders and switch them off.
+
 ## Pookzi's Damage Meter
 
 Two small lists for your party, in the style of a World of Warcraft interface.

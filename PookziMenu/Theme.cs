@@ -39,6 +39,15 @@ internal static class Theme
         dl.AddImage(tex.Handle, min, max, UvMin, UvMax, tint);
     }
 
+    /// <summary>Status icons are tall with a clear margin, so they are cut to fit a square.</summary>
+    public static void StatusIcon(ImDrawListPtr dl, uint iconId, Vector2 min, Vector2 max)
+    {
+        var tex = GameIcons.Get(iconId);
+        if (tex == null) dl.AddRectFilled(min, max, Col(0.1f, 0.1f, 0.1f, 1f));
+        else dl.AddImage(tex.Handle, min, max, new Vector2(0.15f, 0.2375f), new Vector2(0.85f, 0.7625f), Col(White));
+        Border(dl, min, max);
+    }
+
     private static void OutlinedText(ImDrawListPtr dl, Vector2 pos, string text, float fontSize, uint color, float alpha)
     {
         var font = ImGui.GetFont();

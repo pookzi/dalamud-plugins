@@ -1,8 +1,8 @@
 {
   "Author": "Pookzi",
   "Name": "Pookzi's Menu Bar",
-  "Punchline": "Six buttons for your jobs, emotes, mounts, items, travel and everything else.",
-  "Description": "A small row of buttons that each open a list, so you need fewer hotbars. Your jobs are filled in from your gear sets, in rows by role. The other lists start empty: press + and pick from your own emotes, mounts, minions, items, macros and more, or drag something onto a button. Right-click something to take it out.\n\nYour hotbars stay as they are.\n\n/pookzimenu opens the settings, where you can move and resize the buttons and hide the ones you don't need.",
+  "Punchline": "Six buttons for your jobs, emotes, mounts, items, travel and everything else, plus food and pot reminders.",
+  "Description": "A small row of buttons that each open a list, so you need fewer hotbars. Your jobs are filled in from your gear sets, in rows by role. The other lists start empty: press + and pick from your own emotes, mounts, minions, items, macros and more, or drag something onto a button. Right-click something to take it out.\n\nYour hotbars stay as they are.\n\nIt also reminds you to eat in high-end duties and to restock pots. Both can be switched off.\n\n/pookzimenu opens the settings, where you can move and resize the buttons and hide the ones you don't need.",
   "Tags": [ "menu", "jobs", "emotes", "mounts", "hotbar", "ui" ],
   "RepoUrl": ""
 }

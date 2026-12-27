@@ -67,7 +67,14 @@ internal abstract class HudFrame : Window
 
     protected static float Px(float units) => Theme.Px(units);
 
-    public Placement Place => Config.Place ?? defaultPlace;
+    public Placement Place => Moved ?? defaultPlace;
+
+    /// <summary>Where the user dragged it, or null. The buttons and each reminder keep their own.</summary>
+    protected virtual Placement? Moved { get => Config.Place; set => Config.Place = value; }
+
+    /// <summary>False when nothing of ours belongs on the screen.</summary>
+    protected virtual bool ScreenReady =>
+        Svc.ClientState.IsLoggedIn && !Svc.ClientState.IsGPosing && !Svc.Condition[ConditionFlag.BetweenAreas] && !Svc.Condition[ConditionFlag.BetweenAreas51];
 
     public Vector2 CentrePx
     {
@@ -85,7 +92,7 @@ internal abstract class HudFrame : Window
     {
         if (Environment.TickCount64 < retryAt) return false;
         // Dalamud doesn't catch errors here; they would stop the whole plugin's interface.
-        try { return ShouldShow && Svc.ClientState.IsLoggedIn && !Svc.ClientState.IsGPosing && !Svc.Condition[ConditionFlag.BetweenAreas] && !Svc.Condition[ConditionFlag.BetweenAreas51]; }
+        try { return ScreenReady && ShouldShow; }
         catch (Exception ex)
         {
             Fail(ex);
@@ -151,7 +158,7 @@ internal abstract class HudFrame : Window
         }
         if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
         {
-            Config.Place = null;
+            Moved = null;
             Config.Save();
         }
     }
@@ -163,6 +170,6 @@ internal abstract class HudFrame : Window
         var at = Vector2.Clamp(centre - vp.Pos, half, vp.Size - half);
         var edge = Place.EdgeX;
         var x = edge switch { < 0 => 0f, > 0 => vp.Size.X, _ => vp.Size.X * 0.5f };
-        Config.Place = new Placement(edge, (at.X - x) / Theme.Scale, (vp.Size.Y * 0.5f - at.Y) / Theme.Scale);
+        Moved = new Placement(edge, (at.X - x) / Theme.Scale, (vp.Size.Y * 0.5f - at.Y) / Theme.Scale);
     }
 }
