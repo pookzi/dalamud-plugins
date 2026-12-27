@@ -40,6 +40,8 @@ public class Configuration : IPluginConfiguration
     public List<uint> HiddenJobs = new();
     /// <summary>Buttons that are switched off, by their place in the row.</summary>
     public List<int> HiddenButtons = new();
+    /// <summary>Only the icons, without the names under the buttons.</summary>
+    public bool HideNames;
     /// <summary>Does a list stay open after a click?</summary>
     public bool StayEmotes = true, StayAll;
     public float Scale = 1f;

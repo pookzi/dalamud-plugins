@@ -30,7 +30,7 @@
     "Author": "Pookzi",
     "Name": "Pookzi's Menu Bar",
     "InternalName": "PookziMenu",
-    "AssemblyVersion": "1.1.0.0",
+    "AssemblyVersion": "1.2.0.0",
     "Description": "A small row of buttons that each open a list, so you need fewer hotbars. Your jobs are filled in from your gear sets, in rows by role. The other lists start empty: press + and pick from your own emotes, mounts, minions, items, macros and more, or drag something onto a button. Right-click something to take it out.\n\nYour hotbars stay as they are.\n\nIt also reminds you to eat in high-end duties and to restock pots. Both can be switched off.\n\n/pookzimenu opens the settings, where you can move and resize the buttons and hide the ones you don't need.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
@@ -50,7 +50,7 @@
     "Punchline": "Six buttons for your jobs, emotes, mounts, items, travel and everything else, plus food and pot reminders.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/PookziMenu/images/icon.png",
-    "LastUpdate": 1798374361,
+    "LastUpdate": 1798380844,
     "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMenu/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMenu/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMenu/latest.zip"

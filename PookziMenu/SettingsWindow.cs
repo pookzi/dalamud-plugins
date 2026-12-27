@@ -33,6 +33,7 @@ internal sealed class SettingsWindow : Window
         if (ImGui.SliderFloat("Size", ref config.Scale, 0.6f, 2f, "%.2f"))
             Theme.UserScale = config.Scale = Math.Clamp(config.Scale, 0.5f, 3f);
         var changed = ImGui.IsItemDeactivatedAfterEdit();
+        changed |= ImGui.Checkbox("Only icons, no names under the buttons", ref config.HideNames);
         changed |= ImGui.Checkbox("Keep the emotes open after a click", ref config.StayEmotes);
         changed |= ImGui.Checkbox("Keep every list open after a click", ref config.StayAll);
 

@@ -8,7 +8,9 @@ namespace PookziMenu;
 /// <summary>The row of buttons. Without the ones that are switched off, the rest moves up to the right.</summary>
 internal sealed class ButtonFrame : HudFrame
 {
-    private const float Side = 36f, Gap = 4f, LabelH = 12f;
+    private const float Side = 36f, Gap = 4f;
+    /// <summary>Room for the name under a button, none when the names are off.</summary>
+    private float LabelH => Config.HideNames ? 0f : 12f;
     private static readonly int Count = Names.Groups.Length;
     /// <summary>By group. Jobs has the symbol of the job you are on.</summary>
     private static readonly FontAwesomeIcon[] Symbols =
@@ -79,7 +81,7 @@ internal sealed class ButtonFrame : HudFrame
                 Symbol(dl, Symbols[i], (a + b) * 0.5f, Px(18f), tint);
 
             Theme.Border(dl, a, b);
-            Theme.Text(dl, new Vector2((a.X + b.X) * 0.5f, b.Y + Px(LabelH * 0.5f + 1f)), Names.Groups[i], 10f, color, 0.5f);
+            if (!Config.HideNames) Theme.Text(dl, new Vector2((a.X + b.X) * 0.5f, b.Y + Px(LabelH * 0.5f + 1f)), Names.Groups[i], 10f, color, 0.5f);
             if (holding) dl.AddRect(a, b, Theme.Col(Theme.Gold with { W = drop ? 1f : 0.6f }), 0f, ImDrawFlags.None, MathF.Max(1f, Px(drop ? 2f : 1f)));
             if (drop) ImGui.SetTooltip($"Drop it here to add it to {Names.Groups[i]}");
             else if (hover) ImGui.SetTooltip(Tips[i]);
