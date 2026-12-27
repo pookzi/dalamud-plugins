@@ -30,3 +30,17 @@ Type `/p` and a space, and you are in party chat. No Enter needed.
 - `/t First Last@World` and a space whispers that person.
 - `/quickchannels` opens the settings.
 - It only switches channels. It never sends a message for you, and what you type isn't saved or sent anywhere.
+
+## Pookzi's Damage Meter
+
+Two small lists for your party, in the style of a World of Warcraft interface.
+
+- With [Advanced Combat Tracker](https://advancedcombattracker.com/) and its OverlayPlugin it shows ACT's numbers: in ACT, open **Plugins**, then **OverlayPlugin WSServer**, and press **Start**.
+- Without ACT it counts by itself. Those numbers are approximate.
+- Click a title to pick what that list shows: **Damage Done**, **Healing Done**, **Damage Taken**, **Overhealing** or **Deaths**, for this fight or all fights.
+- Hold the mouse over a name for the details, such as what each ability did or what somebody died of.
+- `/pookzimeter` opens the settings. Tick **Move the lists** there to drag them. They move together until you untick **Link the two lists**.
+- To use the look of your own WoW, open **Use the look of your own WoW** in the settings, press **Look for fonts and textures** and pick from what your addons have. The files stay on your computer. WoW's own fonts and textures are packed inside the game, so they don't show up.
+- Only you see the lists. Nothing is sent anywhere; the plugin only talks to ACT on your own computer.
+
+The font is [Overpass](https://github.com/RedHatOfficial/Overpass), under the SIL Open Font License.
