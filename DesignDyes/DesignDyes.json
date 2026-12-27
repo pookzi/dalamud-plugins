@@ -1,0 +1,8 @@
+{
+  "Author": "Pookzi",
+  "Name": "Design Dyes",
+  "Punchline": "Color pickers for the advanced dyes of saved Glamourer designs.",
+  "Description": "Color the advanced dyes of a saved Glamourer design with color pickers, the way you do on your own character. Open a design in Glamourer and the panel is next to it. Needs Glamourer and Penumbra.\n\n/designdyes opens the settings.",
+  "Tags": [ "glamourer", "dyes", "glamour", "colors" ],
+  "RepoUrl": ""
+}

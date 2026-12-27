@@ -1,0 +1,22 @@
+# Pookzi's Dalamud plugins
+
+## Installing
+
+1. In game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, paste this link in the empty box, press **+** and then the save button:
+
+   `https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/repo.json`
+3. Type `/xlplugins`, search for the plugin and install it.
+
+Updates then show up in the plugin installer by themselves.
+
+## Design Dyes
+
+Color pickers for the advanced dyes of **saved Glamourer designs**, the way you do on your own character.
+
+- Needs [Penumbra](https://github.com/xivdev/Penumbra) and [Glamourer](https://github.com/Ottermandias/Glamourer).
+- Open Glamourer, go to **Designs** and pick one design. The panel is next to Glamourer's window.
+- `/designdyes` opens the settings.
+- Glamourer has no official way for other plugins to change a saved design yet, so a Glamourer update can switch the panel off until Design Dyes is updated too. Your designs aren't changed when that happens. The settings window then shows a message to report.
+
+This is not made by the Glamourer team. Please report problems with Design Dyes here and not to them.

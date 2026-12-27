@@ -1,0 +1,29 @@
+[
+  {
+    "Author": "Pookzi",
+    "Name": "Design Dyes",
+    "InternalName": "DesignDyes",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "Color the advanced dyes of a saved Glamourer design with color pickers, the way you do on your own character. Open a design in Glamourer and the panel is next to it. Needs Glamourer and Penumbra.\n\n/designdyes opens the settings.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
+    "Tags": [
+      "glamourer",
+      "dyes",
+      "glamour",
+      "colors"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Color pickers for the advanced dyes of saved Glamourer designs.",
+    "AcceptsFeedback": true,
+    "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/DesignDyes/images/icon.png",
+    "LastUpdate": 1798338403,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip"
+  }
+]
