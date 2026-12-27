@@ -1,0 +1,19 @@
+Pookzi's Collections
+Copyright (C) 2026 Pookzi
+
+This plugin is free software: you can share it and change it under the terms of the GNU General Public License, version 3.
+It comes without any warranty. The whole license is in the file LICENSE. The source code is at
+https://github.com/pookzi/dalamud-plugins in the folder PookziCollections.
+This license is only for this plugin (that folder and its download), not for the other plugins there.
+
+Drops of gear (Media/item-sources.csv)
+  From LuminaSupplemental by Critical-Impact, under the GNU General Public License, version 3.
+  https://github.com/Critical-Impact/LuminaSupplemental
+  Changed on 2026-12-27: put together into one smaller list, with relic weapons added (the lines that start with R).
+
+Sources of mounts, minions and emotes
+  From FFXIV Collect, https://ffxivcollect.com. They are not in this plugin; it downloads their public lists.
+
+Font (Media/Overpass-Bold.ttf)
+  Overpass, https://github.com/RedHatOfficial/Overpass, under the SIL Open Font License.
+  That license is in "Media/Overpass license (OFL).txt".

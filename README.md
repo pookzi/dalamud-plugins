@@ -54,3 +54,16 @@ Two small lists for your party, in the style of a World of Warcraft interface.
 - Only you see the lists. Nothing is sent anywhere; the plugin only talks to ACT on your own computer.
 
 The font is [Overpass](https://github.com/RedHatOfficial/Overpass), under the SIL Open Font License.
+
+## Pookzi's Collections
+
+Your mounts, minions, emotes and glamour in one window, in the style of World of Warcraft's collections, with where to get what you don't have yet.
+
+- `/pookzicollections` opens the window, and `/pookzicollections settings` the settings.
+- **Glamour:** gear counts as collected when it is in your glamour dresser, armoire, bags, armoury, saddlebag or with a retainer. Open your glamour dresser once, so the plugin knows what is in it.
+- **Outfits:** see which pieces you have, and try on everything at once.
+- **Plates:** make glamour plates wherever you are. At a glamour dresser, open **Edit Plates** and the plate you want to replace, and press **Put into plate**. It replaces everything in that plate, and nothing is saved until you press **Save** in the game.
+- The sources of mounts, minions and emotes come from [FFXIV Collect](https://ffxivcollect.com). The plugin downloads their public lists once a week, and you can switch that off. Nothing about you is sent.
+- Drops of gear come from [LuminaSupplemental](https://github.com/Critical-Impact/LuminaSupplemental) by Critical-Impact.
+
+Unlike the other plugins here, this one is under the [GNU General Public License, version 3](PookziCollections/LICENSE). [Credits](PookziCollections/CREDITS.txt).

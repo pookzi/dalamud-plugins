@@ -1,0 +1,13 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <!-- Built for Dalamud API 15 (needs the .NET 10 SDK installed). -->
+  <PropertyGroup>
+    <Version>1.0.0.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Media\*;LICENSE;CREDITS.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
