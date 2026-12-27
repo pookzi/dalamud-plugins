@@ -230,6 +230,7 @@ public sealed unsafe class DesignDyesWindow : Window
             if (ImGui.Selectable(s.Label, s == slot, ImGuiSelectableFlags.None, new Vector2(0, ImGui.GetFrameHeight())) && s != slot)
             {
                 slot = s;
+                problem = string.Empty;
                 material = -1;
                 page = 0;
                 rowsRead = default;

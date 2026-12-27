@@ -192,7 +192,7 @@ public sealed class GlamourerLink
 
     public Gear GearOf(object design, DyeSlot slot)
     {
-        if (slot.IsBody) return default;
+        if (slot.IsBody) return new Gear(false, string.Empty, 0, 0, 0, 0, 0);
         var data = designData.GetValue(design)!;
         if (slot.IsGlasses)
         {
