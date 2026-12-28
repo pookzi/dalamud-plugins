@@ -38,6 +38,17 @@ internal sealed class ButtonFrame : HudFrame
         return new Vector2(MathF.Round(max.X - Px(Side + after * (Side + Gap))), MathF.Round(max.Y - Px(Side + LabelH)));
     }
 
+    /// <summary>The left end of the buttons that are there, in pixels.</summary>
+    public float LeftPx
+    {
+        get
+        {
+            var buttons = 0;
+            for (var i = 0; i < Count; i++) if (Shown(i)) buttons++;
+            return CentrePx.X + Units.X * Theme.Scale * 0.5f - Px(Math.Max(1, buttons) * (Side + Gap) - Gap);
+        }
+    }
+
     // Between and beside the buttons the mouse belongs to the game.
     protected override bool Interactive
     {

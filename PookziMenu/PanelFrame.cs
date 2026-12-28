@@ -78,8 +78,9 @@ internal sealed class PanelFrame : HudFrame
         var size = Units * Theme.Scale;
         var half = button.Units * Theme.Scale * 0.5f;
         var c = button.CentrePx;
-        // Over the buttons, or under them when they are in the upper half; in line with their outer end.
-        var x = c.X > vp.Pos.X + vp.Size.X * 0.5f ? c.X + half.X - size.X : c.X - half.X;
+        // Over the buttons, or under them when they are in the upper half. To the left it is in line with their right end, to the right with their left end.
+        var left = Config.Side == ListSide.Auto ? c.X > vp.Pos.X + vp.Size.X * 0.5f : Config.Side == ListSide.Left;
+        var x = left ? c.X + half.X - size.X : button.LeftPx;
         var y = c.Y > vp.Pos.Y + vp.Size.Y * 0.5f ? c.Y - half.Y - Px(4) - size.Y : c.Y + half.Y + Px(4);
         x = Math.Clamp(x, vp.Pos.X, MathF.Max(vp.Pos.X, vp.Pos.X + vp.Size.X - size.X));
         y = Math.Clamp(y, vp.Pos.Y, MathF.Max(vp.Pos.Y, vp.Pos.Y + vp.Size.Y - size.Y));

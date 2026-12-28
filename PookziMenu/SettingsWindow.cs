@@ -25,6 +25,15 @@ internal sealed class SettingsWindow : Window
         SizeCondition = ImGuiCond.FirstUseEver;
     }
 
+    private bool SideButton(string label, ListSide side)
+    {
+        ImGui.SameLine();
+        var clicked = ImGui.RadioButton(label, config.Side == side);
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip("At the edge of the screen a list always stays on the screen, so move the buttons away from the edge to give it room.");
+        if (clicked) config.Side = side;
+        return clicked;
+    }
+
     public override void OnClose() => config.Moving = false;
 
     public override void Draw()
@@ -36,6 +45,11 @@ internal sealed class SettingsWindow : Window
         changed |= ImGui.Checkbox("Only icons, no names under the buttons", ref config.HideNames);
         changed |= ImGui.Checkbox("Keep the emotes open after a click", ref config.StayEmotes);
         changed |= ImGui.Checkbox("Keep every list open after a click", ref config.StayAll);
+
+        ImGui.TextUnformatted("Lists open:");
+        changed |= SideButton("Automatic", ListSide.Auto);
+        changed |= SideButton("To the left", ListSide.Left);
+        changed |= SideButton("To the right", ListSide.Right);
 
         ImGui.Separator();
         ImGui.TextDisabled("Buttons:");

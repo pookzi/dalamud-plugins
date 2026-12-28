@@ -29,6 +29,9 @@ public class MenuItem
     public int Group;
 }
 
+/// <summary>Which way a list opens from the buttons. Auto: to the left in the right half of the screen, to the right in the left half.</summary>
+public enum ListSide { Auto, Left, Right }
+
 [Serializable]
 public class Configuration : IPluginConfiguration
 {
@@ -44,6 +47,8 @@ public class Configuration : IPluginConfiguration
     public bool HideNames;
     /// <summary>Does a list stay open after a click?</summary>
     public bool StayEmotes = true, StayAll;
+    /// <summary>Which way the lists open.</summary>
+    public ListSide Side;
     public float Scale = 1f;
     /// <summary>Null until the buttons are moved.</summary>
     public Placement? Place;

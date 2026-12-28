@@ -38,7 +38,7 @@ Six small buttons for your jobs, emotes, mounts, items, travel and everything el
 - Your jobs are filled in from your gear sets. For the other lists, press **+** or drag something onto a button. Right-click something to take it out.
 - **Food reminder:** shows in high-end duties (Extreme, Savage, Ultimate and the like) when you have no food or it runs out soon. Click it to eat, right-click it for another food.
 - **Pot reminder:** shows when you have few or no pots for your job: when you join a party, when it fills up and when you enter a high-end duty. Click it to hide it.
-- `/pmenu` opens the settings, where you can move and resize everything, hide the names under the buttons, test the reminders and switch them off.
+- `/pmenu` opens the settings, where you can move and resize everything, hide the names under the buttons, choose which way the lists open, test the reminders and switch them off.
 
 ## Pookzi's Damage Meter
 
