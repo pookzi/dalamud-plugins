@@ -42,10 +42,12 @@ public static partial class ModContents
         var somebodyElse = skills == 0 && models(SortKind.Outfit) > 0 && files(SortKind.Body) > moves;
         if (moves + skills > 0 && !somebodyElse) return skills > moves ? SortKind.Ability : SortKind.Animation;
 
-        if (models(SortKind.Creature) > 0) return SortKind.Creature;
+        // Outfits can bring a prop that sits on a minion, and jewelry or something to hold. They are still outfits.
+        SortKind[] person = [SortKind.Hair, SortKind.Body, SortKind.Face, SortKind.Outfit];
+        if (models(SortKind.Creature) > 0 && files(SortKind.Outfit) == 0 && !person.Any(k => models(k) > 0)) return SortKind.Creature;
 
         // With as many of one as of another, the first one here wins.
-        SortKind[] worn = [SortKind.Hair, SortKind.Body, SortKind.Face, SortKind.Outfit, SortKind.Accessory, SortKind.Weapon];
+        SortKind[] worn = models(SortKind.Outfit) > 0 ? person : [.. person, SortKind.Accessory, SortKind.Weapon];
         // A new shape says more than a new color.
         foreach (var count in new[] { models, files })
         {
