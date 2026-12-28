@@ -7,7 +7,7 @@ namespace QuickChannels;
 /// <summary>"/p" and a space goes to party chat at once, without pressing Enter first.</summary>
 public sealed class Plugin : IDalamudPlugin
 {
-    private const string Command = "/quickchannels";
+    private const string Command = "/pchat", OldCommand = "/quickchannels";
 
     private readonly WindowSystem windows = new("QuickChannels");
     private readonly ChatWatcher watcher;
@@ -22,6 +22,8 @@ public sealed class Plugin : IDalamudPlugin
         windows.AddWindow(settings);
 
         Svc.Commands.AddHandler(Command, new CommandInfo((_, _) => settings.Toggle()) { HelpMessage = "Open the settings of Quick Channels." });
+        // The longer command from before still works.
+        Svc.Commands.AddHandler(OldCommand, new CommandInfo((_, _) => settings.Toggle()) { ShowInHelp = false });
         pluginInterface.UiBuilder.Draw += windows.Draw;
         pluginInterface.UiBuilder.OpenConfigUi += settings.Toggle;
         pluginInterface.UiBuilder.OpenMainUi += settings.Toggle;
@@ -35,6 +37,7 @@ public sealed class Plugin : IDalamudPlugin
         Svc.PluginInterface.UiBuilder.OpenConfigUi -= settings.Toggle;
         Svc.PluginInterface.UiBuilder.OpenMainUi -= settings.Toggle;
         Svc.Commands.RemoveHandler(Command);
+        Svc.Commands.RemoveHandler(OldCommand);
         windows.RemoveAllWindows();
     }
 }

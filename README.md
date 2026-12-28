@@ -16,7 +16,7 @@ Color pickers for the advanced dyes of **saved Glamourer designs**, the way you 
 
 - Needs [Penumbra](https://github.com/xivdev/Penumbra) and [Glamourer](https://github.com/Ottermandias/Glamourer).
 - Open Glamourer, go to **Designs** and pick one design. The panel is next to Glamourer's window.
-- `/designdyes` opens the settings.
+- `/pdye` opens the settings.
 - Glamourer has no official way for other plugins to change a saved design yet, so a Glamourer update can switch the panel off until Design Dyes is updated too. Your designs aren't changed when that happens. The settings window then shows a message to report.
 
 This is not made by the Glamourer team. Please report problems with Design Dyes here and not to them.
@@ -28,7 +28,7 @@ Type `/p` and a space, and you are in party chat. No Enter needed.
 - Works for all chat channels, with the short or the long command: `/p`, `/s`, `/a`, `/y`, `/sh`, `/fc`, `/l1` to `/l8`, `/cwl1` to `/cwl8`, `/n`, `/pt` and `/e`.
 - `/r` and a space answers the last person who whispered you.
 - `/t First Last@World` and a space whispers that person.
-- `/quickchannels` opens the settings.
+- `/pchat` opens the settings.
 - It only switches channels. It never sends a message for you, and what you type isn't saved or sent anywhere.
 
 ## Pookzi's Menu Bar
@@ -38,7 +38,7 @@ Six small buttons for your jobs, emotes, mounts, items, travel and everything el
 - Your jobs are filled in from your gear sets. For the other lists, press **+** or drag something onto a button. Right-click something to take it out.
 - **Food reminder:** shows in high-end duties (Extreme, Savage, Ultimate and the like) when you have no food or it runs out soon. Click it to eat, right-click it for another food.
 - **Pot reminder:** shows when you have few or no pots for your job: when you join a party, when it fills up and when you enter a high-end duty. Click it to hide it.
-- `/pookzimenu` opens the settings, where you can move and resize everything, hide the names under the buttons, test the reminders and switch them off.
+- `/pmenu` opens the settings, where you can move and resize everything, hide the names under the buttons, test the reminders and switch them off.
 
 ## Pookzi's Damage Meter
 
@@ -48,7 +48,7 @@ Two small lists for your party, in the style of a World of Warcraft interface.
 - Without ACT it counts by itself. Those numbers are approximate.
 - Click a title to pick what that list shows: **Damage Done**, **Healing Done**, **Damage Taken**, **Overhealing** or **Deaths**, for this fight or all fights.
 - Hold the mouse over a name for the details, such as what each ability did or what somebody died of.
-- `/pookzimeter` opens the settings. Tick **Move the lists** there to drag them. They move together until you untick **Link the two lists**. There are also switches to only show them inside duties or in combat.
+- `/pmeter set` opens the settings. Tick **Move the lists** there to drag them. They move together until you untick **Link the two lists**. There are also switches to only show them inside duties or in combat.
 - `/pmeter` hides or shows both lists, and so does the small button next to the time. The cog wheel beside it opens the settings.
 - To use the look of your own WoW, open **Use the look of your own WoW** in the settings, press **Look for fonts and textures** and pick from what your addons have. The files stay on your computer. WoW's own fonts and textures are packed inside the game, so they don't show up.
 - Only you see the lists. Nothing is sent anywhere; the plugin only talks to ACT on your own computer.
@@ -59,7 +59,7 @@ The font is [Overpass](https://github.com/RedHatOfficial/Overpass), under the SI
 
 Your mounts, minions, emotes and glamour in one window, in the style of World of Warcraft's collections, with where to get what you don't have yet.
 
-- `/pookzicollections` opens the window, and `/pookzicollections settings` the settings.
+- `/pcol` opens the window, and `/pcol settings` the settings.
 - **Glamour:** gear counts as collected when it is in your glamour dresser, armoire, bags, armoury, saddlebag or with a retainer. Open your glamour dresser once, so the plugin knows what is in it.
 - **Outfits:** see which pieces you have, and try on everything at once.
 - **Plates:** make glamour plates wherever you are. At a glamour dresser, open **Edit Plates** and the plate you want to replace, and press **Put into plate**. It replaces everything in that plate, and nothing is saved until you press **Save** in the game.

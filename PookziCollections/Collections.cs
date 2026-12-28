@@ -227,7 +227,7 @@ public sealed class Collections : IDisposable
     {
         if (ImGui.Button("Open collections")) window!.IsOpen = true;
         ImGui.SameLine();
-        ImGui.TextDisabled("or type /pookzicollections");
+        ImGui.TextDisabled("or type /pcol");
         ImGui.Spacing();
         ImGui.SetNextItemWidth(220);
         if (ImGui.SliderFloat("Size", ref Config.Size, 0.6f, 1.4f, "%.2f")) SaveConfig();

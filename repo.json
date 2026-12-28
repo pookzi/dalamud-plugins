@@ -3,8 +3,8 @@
     "Author": "Pookzi",
     "Name": "Design Dyes",
     "InternalName": "DesignDyes",
-    "AssemblyVersion": "1.0.1.0",
-    "Description": "Color the advanced dyes of a saved Glamourer design with color pickers, the way you do on your own character. Open a design in Glamourer and the panel is next to it. Needs Glamourer and Penumbra.\n\n/designdyes opens the settings.",
+    "AssemblyVersion": "1.0.2.0",
+    "Description": "Color the advanced dyes of a saved Glamourer design with color pickers, the way you do on your own character. Open a design in Glamourer and the panel is next to it. Needs Glamourer and Penumbra.\n\n/pdye opens the settings.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
     "Tags": [
@@ -21,7 +21,7 @@
     "Punchline": "Color pickers for the advanced dyes of saved Glamourer designs.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/DesignDyes/images/icon.png",
-    "LastUpdate": 1798373969,
+    "LastUpdate": 1798420828,
     "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/DesignDyes/latest.zip"
@@ -30,8 +30,8 @@
     "Author": "Pookzi",
     "Name": "Pookzi's Collections",
     "InternalName": "PookziCollections",
-    "AssemblyVersion": "1.0.0.0",
-    "Description": "All your mounts, minions, emotes and glamour in one window, in the style of World of Warcraft's collections, with where to get what you don't have yet.\n\nTry gear on, look through outfits and make glamour plates wherever you are. At a glamour dresser it fills the plate you have open; you press Save yourself.\n\n/pookzicollections opens the window.",
+    "AssemblyVersion": "1.0.1.0",
+    "Description": "All your mounts, minions, emotes and glamour in one window, in the style of World of Warcraft's collections, with where to get what you don't have yet.\n\nTry gear on, look through outfits and make glamour plates wherever you are. At a glamour dresser it fills the plate you have open; you press Save yourself.\n\n/pcol opens the window.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
     "Tags": [
@@ -50,7 +50,7 @@
     "Punchline": "Your mounts, minions, emotes and glamour in one window, and where to get the rest.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/PookziCollections/images/icon.png",
-    "LastUpdate": 1798382255,
+    "LastUpdate": 1798420830,
     "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziCollections/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziCollections/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziCollections/latest.zip"
@@ -59,8 +59,8 @@
     "Author": "Pookzi",
     "Name": "Pookzi's Menu Bar",
     "InternalName": "PookziMenu",
-    "AssemblyVersion": "1.2.0.0",
-    "Description": "A small row of buttons that each open a list, so you need fewer hotbars. Your jobs are filled in from your gear sets, in rows by role. The other lists start empty: press + and pick from your own emotes, mounts, minions, items, macros and more, or drag something onto a button. Right-click something to take it out.\n\nYour hotbars stay as they are.\n\nIt also reminds you to eat in high-end duties and to restock pots. Both can be switched off.\n\n/pookzimenu opens the settings, where you can move and resize the buttons and hide the ones you don't need.",
+    "AssemblyVersion": "1.2.1.0",
+    "Description": "A small row of buttons that each open a list, so you need fewer hotbars. Your jobs are filled in from your gear sets, in rows by role. The other lists start empty: press + and pick from your own emotes, mounts, minions, items, macros and more, or drag something onto a button. Right-click something to take it out.\n\nYour hotbars stay as they are.\n\nIt also reminds you to eat in high-end duties and to restock pots. Both can be switched off.\n\n/pmenu opens the settings, where you can move and resize the buttons and hide the ones you don't need.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
     "Tags": [
@@ -79,7 +79,7 @@
     "Punchline": "Six buttons for your jobs, emotes, mounts, items, travel and everything else, plus food and pot reminders.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/PookziMenu/images/icon.png",
-    "LastUpdate": 1798380844,
+    "LastUpdate": 1798420831,
     "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMenu/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMenu/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMenu/latest.zip"
@@ -88,8 +88,8 @@
     "Author": "Pookzi",
     "Name": "Pookzi's Damage Meter",
     "InternalName": "PookziMeter",
-    "AssemblyVersion": "1.0.1.0",
-    "Description": "Two small lists for your party, with shaded bars in the color of each job. Click a title to pick what it shows: damage done, healing done, damage taken, overhealing or deaths. Hold the mouse over a name for the details.\n\nShows the numbers from Advanced Combat Tracker while its OverlayPlugin WSServer is running. Without it, the plugin counts by itself and the numbers are approximate.\n\n/pookzimeter opens the settings, where you can move and resize the lists, or show them only inside duties or in combat. /pmeter hides or shows them. You can also use a font and a bar texture from your own WoW addons. Only you see the lists.",
+    "AssemblyVersion": "1.0.2.0",
+    "Description": "Two small lists for your party, with shaded bars in the color of each job. Click a title to pick what it shows: damage done, healing done, damage taken, overhealing or deaths. Hold the mouse over a name for the details.\n\nShows the numbers from Advanced Combat Tracker while its OverlayPlugin WSServer is running. Without it, the plugin counts by itself and the numbers are approximate.\n\n/pmeter set opens the settings, where you can move and resize the lists, or show them only inside duties or in combat. /pmeter hides or shows them. You can also use a font and a bar texture from your own WoW addons. Only you see the lists.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
     "Tags": [
@@ -109,7 +109,7 @@
     "Punchline": "Damage, healing, damage taken and deaths in the style of a World of Warcraft interface.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/PookziMeter/images/icon.png",
-    "LastUpdate": 1798345029,
+    "LastUpdate": 1798420833,
     "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMeter/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMeter/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziMeter/latest.zip"
@@ -118,8 +118,8 @@
     "Author": "Pookzi",
     "Name": "Quick Channels",
     "InternalName": "QuickChannels",
-    "AssemblyVersion": "1.0.0.0",
-    "Description": "Switches the chat channel while you type, without pressing Enter first. Type /p and a space for party chat, /fc and a space for your free company, and so on. /r and a space answers the last person who whispered you.\n\nIt only switches channels and never sends a message for you.\n\n/quickchannels opens the settings.",
+    "AssemblyVersion": "1.0.1.0",
+    "Description": "Switches the chat channel while you type, without pressing Enter first. Type /p and a space for party chat, /fc and a space for your free company, and so on. /r and a space answers the last person who whispered you.\n\nIt only switches channels and never sends a message for you.\n\n/pchat opens the settings.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
     "Tags": [
@@ -137,7 +137,7 @@
     "Punchline": "Type /p and a space, and you are in party chat.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/QuickChannels/images/icon.png",
-    "LastUpdate": 1798340419,
+    "LastUpdate": 1798420834,
     "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/QuickChannels/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/QuickChannels/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/QuickChannels/latest.zip"

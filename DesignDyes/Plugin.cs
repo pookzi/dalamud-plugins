@@ -8,7 +8,7 @@ namespace DesignDyes;
 /// <summary>Advanced dyes with color pickers for saved Glamourer designs, in a panel next to Glamourer's Designs tab.</summary>
 public sealed class Plugin : IDalamudPlugin
 {
-    private const string Command = "/designdyes";
+    private const string Command = "/pdye", OldCommand = "/designdyes";
 
     private readonly WindowSystem windows = new("DesignDyes");
     private readonly GlamourerFinder finder = new();
@@ -28,6 +28,8 @@ public sealed class Plugin : IDalamudPlugin
         glamourerDisposed.Subscribe(finder.Drop);
 
         Svc.Commands.AddHandler(Command, new CommandInfo((_, _) => settings.Toggle()) { HelpMessage = "Open the settings of Design Dyes." });
+        // The longer command from before still works.
+        Svc.Commands.AddHandler(OldCommand, new CommandInfo((_, _) => settings.Toggle()) { ShowInHelp = false });
 
         // The panel is only there while Glamourer's own window is, so Glamourer decides about GPose and cutscenes.
         pluginInterface.UiBuilder.DisableAutomaticUiHide = true;
@@ -46,6 +48,7 @@ public sealed class Plugin : IDalamudPlugin
         Svc.PluginInterface.UiBuilder.OpenConfigUi -= settings.Toggle;
         Svc.PluginInterface.UiBuilder.OpenMainUi -= settings.Toggle;
         Svc.Commands.RemoveHandler(Command);
+        Svc.Commands.RemoveHandler(OldCommand);
         glamourerDisposed.Unsubscribe(finder.Drop);
         windows.RemoveAllWindows();
         finder.Drop();

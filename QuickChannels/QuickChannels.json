@@ -2,7 +2,7 @@
   "Author": "Pookzi",
   "Name": "Quick Channels",
   "Punchline": "Type /p and a space, and you are in party chat.",
-  "Description": "Switches the chat channel while you type, without pressing Enter first. Type /p and a space for party chat, /fc and a space for your free company, and so on. /r and a space answers the last person who whispered you.\n\nIt only switches channels and never sends a message for you.\n\n/quickchannels opens the settings.",
+  "Description": "Switches the chat channel while you type, without pressing Enter first. Type /p and a space for party chat, /fc and a space for your free company, and so on. /r and a space answers the last person who whispered you.\n\nIt only switches channels and never sends a message for you.\n\n/pchat opens the settings.",
   "Tags": [ "chat", "channel", "party", "whisper", "reply" ],
   "RepoUrl": ""
 }

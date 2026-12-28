@@ -7,7 +7,7 @@ namespace PookziCollections;
 
 public sealed class Plugin : IDalamudPlugin
 {
-    private const string Command = "/pookzicollections";
+    private const string Command = "/pcol", OldCommand = "/pookzicollections";
 
     private readonly WindowSystem windows = new("PookziCollections");
     private readonly Collections collections;
@@ -25,6 +25,8 @@ public sealed class Plugin : IDalamudPlugin
         {
             HelpMessage = "Open your collections. Add mounts, minions, emotes or glamour to open that page, or settings.",
         });
+        // The longer command from before still works.
+        Svc.Commands.AddHandler(OldCommand, new CommandInfo(OnCommand) { ShowInHelp = false });
         pluginInterface.UiBuilder.Draw += windows.Draw;
         pluginInterface.UiBuilder.OpenConfigUi += settings.Toggle;
         pluginInterface.UiBuilder.OpenMainUi += collections.Window.Toggle;
@@ -42,6 +44,7 @@ public sealed class Plugin : IDalamudPlugin
         Svc.PluginInterface.UiBuilder.OpenConfigUi -= settings.Toggle;
         Svc.PluginInterface.UiBuilder.OpenMainUi -= collections.Window.Toggle;
         Svc.Commands.RemoveHandler(Command);
+        Svc.Commands.RemoveHandler(OldCommand);
         windows.RemoveAllWindows();
         collections.Dispose();
     }
