@@ -15,6 +15,15 @@ public class KindFolder
     public Vector3 Color;
 }
 
+/// <summary>A color that somebody picked for one of their own folders.</summary>
+[Serializable]
+public class FolderColor
+{
+    /// <summary>The whole way to it, such as Outfits/Bikinis.</summary>
+    public string Folder = string.Empty;
+    public Vector3 Color;
+}
+
 /// <summary>A mod that was moved, so that it can be put back.</summary>
 [Serializable]
 public class MovedMod
@@ -38,6 +47,8 @@ public class AutoSorterConfig
     /// <summary>Folders that are never sorted, with commas in between.</summary>
     public string LeaveAlone = string.Empty;
     public List<KindFolder> Folders = new();
+    /// <summary>For folders that aren't in the list above, such as the ones inside them.</summary>
+    public List<FolderColor> OwnColors = new();
     /// <summary>The mods that were sorted last, as they were imported. The newest first.</summary>
     public List<MovedMod> Recent = new();
     /// <summary>What was moved the last time the whole list was sorted.</summary>

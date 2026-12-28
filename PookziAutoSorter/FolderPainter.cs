@@ -19,13 +19,19 @@ internal static class FolderPainter
 
     /// <summary>Colors the folders that exist, and all folders inside them. A color of null gives them Penumbra's own color again.</summary>
     /// <returns>How many folders have the color now.</returns>
-    public static int Paint(IReadOnlyDictionary<string, Vector4?> colors)
+    public static int Paint(IReadOnlyDictionary<string, Vector4?> colors) => Paint(ModList(), colors);
+
+    /// <summary>All folders in the order of the list, each right before the ones inside it, with the color it has now.</summary>
+    public static List<(string Path, Vector3? Color)> All() => All(ModList());
+
+    private static object ModList()
     {
         var penumbra = FindPenumbra() ?? throw new InvalidOperationException("Penumbra isn't running");
         var type = penumbra.GetType().Assembly.GetType(ListType) ?? throw new MissingMemberException($"Penumbra has no {ListType}");
-        var list = ServicesOf(penumbra)?.GetService(type) ?? throw new MissingMemberException("Penumbra's mod list can't be found");
-        return Paint(list, colors);
+        return ServicesOf(penumbra)?.GetService(type) ?? throw new MissingMemberException("Penumbra's mod list can't be found");
     }
+
+    internal static List<(string Path, Vector3? Color)> All(object list) => Folders(Root(list)).Select(f => (f.Path, ColorOf(f.Folder))).ToList();
 
     internal static int Paint(object list, IReadOnlyDictionary<string, Vector4?> colors)
     {
@@ -37,22 +43,36 @@ internal static class FolderPainter
         var colorType = setters[0].GetParameters()[1].ParameterType;
         var fromNumber = colorType.GetMethod("op_Implicit", Any, [typeof(uint?)]) ?? throw new MissingMemberException("Penumbra's colors work differently now");
 
-        var root = type.GetProperty("Root", Any)?.GetValue(list) ?? throw new MissingMemberException("Penumbra's mod list has no beginning");
-        var folders = Folders(root).ToList();
         var painted = 0;
-        // Folders inside others come later, so that they can have a color of their own.
-        foreach (var (path, color) in colors.OrderBy(c => c.Key.Count(l => l == '/')))
+        foreach (var (folder, at) in Folders(Root(list)).ToList())
         {
+            // The nearest folder around it decides, so that folders inside others can have a color of their own.
+            if (colors.Keys.Where(path => IsIn(at, path)).MaxBy(path => path.Length) is not { } nearest) continue;
             // No number is no color of its own.
-            var value = fromNumber.Invoke(null, [color is { } c ? Number(c) : null]);
-            foreach (var (folder, at) in folders)
-            {
-                if (!IsIn(at, path)) continue;
-                foreach (var setter in setters) setter.Invoke(list, [folder, value]);
-                painted++;
-            }
+            var value = fromNumber.Invoke(null, [colors[nearest] is { } c ? Number(c) : null]);
+            foreach (var setter in setters) setter.Invoke(list, [folder, value]);
+            painted++;
         }
         return painted;
+    }
+
+    private static object Root(object list) =>
+        list.GetType().GetProperty("Root", Any)?.GetValue(list) ?? throw new MissingMemberException("Penumbra's mod list has no beginning");
+
+    /// <summary>Null when the folder has Penumbra's own color.</summary>
+    private static Vector3? ColorOf(object folder)
+    {
+        // A number inside a color inside a setting.
+        var color = Inside(Inside(Property(folder, "ExpandedColor")));
+        return color is uint c ? new Vector3(c & 255, (c >> 8) & 255, (c >> 16) & 255) / 255f : null;
+
+        static object? Inside(object? value)
+        {
+            if (value == null) return null;
+            var type = value.GetType();
+            if (type.GetProperty("Color", Any) is { } property) return property.GetValue(value);
+            return (type.GetField("Color", Any) ?? throw new MissingMemberException("Penumbra's colors work differently now")).GetValue(value);
+        }
     }
 
     /// <summary>The way ImGui writes colors: transparency, blue, green, red.</summary>
@@ -67,10 +87,13 @@ internal static class FolderPainter
 
     private static IEnumerable<(object Folder, string Path)> Folders(object folder)
     {
-        foreach (var child in (IEnumerable)Property(folder, "Children"))
+        var children = ((IEnumerable)Property(folder, "Children")).Cast<object>()
+            .Where(c => Interface(c, "IFileSystemFolder") != null)
+            .Select(c => (Folder: c, Path: (string)Property(c, "FullPath")))
+            .OrderBy(c => c.Path, StringComparer.OrdinalIgnoreCase);
+        foreach (var (child, path) in children)
         {
-            if (Interface(child, "IFileSystemFolder") == null) continue;
-            yield return (child, (string)Property(child, "FullPath"));
+            yield return (child, path);
             foreach (var inside in Folders(child)) yield return inside;
         }
     }

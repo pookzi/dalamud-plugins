@@ -48,6 +48,12 @@ public sealed class AutoSorterModule : Module<AutoSorterConfig>
     private Look? look;
     private DateTime? paintAt;
     private bool pickedColor;
+    private List<(string Path, Vector3? Color)> allFolders = new();
+    private DateTime readFoldersAt;
+    private string foldersProblem = string.Empty;
+    private string search = string.Empty;
+    /// <summary>Folders that lost their own color and still have to be told.</summary>
+    private readonly HashSet<string> cleared = new(StringComparer.OrdinalIgnoreCase);
     private string problem = string.Empty;
     private string note = string.Empty;
 
@@ -165,7 +171,13 @@ public sealed class AutoSorterModule : Module<AutoSorterConfig>
         foreach (var kind in Config.Folders)
             if (FolderFor(kind.Kind) is { } folder)
                 colors.TryAdd(folder, on ? new Vector4(kind.Color, 1f) : null);
+        foreach (var own in Config.OwnColors) colors.TryAdd(own.Folder, on ? new Vector4(own.Color, 1f) : null);
+        // Inside a folder with a color they take that one, all others get Penumbra's own again.
+        foreach (var folder in cleared)
+            if (!colors.Keys.Any(c => FolderPainter.IsIn(folder, c))) colors[folder] = null;
         FolderPainter.Paint(colors);
+        cleared.Clear();
+        readFoldersAt = default;
     }
 
     // ---- All mods ----
@@ -252,6 +264,9 @@ public sealed class AutoSorterModule : Module<AutoSorterConfig>
             ImGui.TextWrapped("Click a color to pick your own. Your folders in Penumbra change with it.");
             DrawFolders();
 
+            Title("All my folders");
+            DrawAllFolders();
+
             Title("Sort the mods I already have");
             DrawAllMods();
 
@@ -331,6 +346,75 @@ public sealed class AutoSorterModule : Module<AutoSorterConfig>
             PaintSoon();
         }
         if (ImGui.IsItemHovered()) ImGui.SetTooltip("Hold Ctrl and click. This changes the names and colors above, it doesn't move mods.");
+    }
+
+    /// <summary>Every folder in Penumbra, also the ones people made themselves.</summary>
+    private void DrawAllFolders()
+    {
+        if (DateTime.UtcNow >= readFoldersAt && paintAt == null)
+        {
+            // Folders can be made or renamed in Penumbra while this page is open.
+            readFoldersAt = DateTime.UtcNow.AddSeconds(2);
+            try { (allFolders, foldersProblem) = (FolderPainter.All(), string.Empty); }
+            catch (Exception ex) { (allFolders, foldersProblem) = (new(), ex.InnerException?.Message ?? ex.Message); }
+        }
+        if (foldersProblem.Length > 0)
+        {
+            ImGui.TextWrapped($"I can't see your folders right now: {foldersProblem}");
+            return;
+        }
+        ImGui.TextWrapped("Every folder you have in Penumbra. A color also goes to the folders inside, until you pick one for them too.");
+        if (!Config.ColorFolders) ImGui.TextDisabled("Switch on \"Color the folders in Penumbra\" above to pick colors here.");
+        ImGui.SetNextItemWidth(220 * ImGui.GetIO().FontGlobalScale);
+        ImGui.InputTextWithHint("##search", "Search a folder", ref search, 100);
+
+        var shown = allFolders.Where(f => f.Path.Contains(search, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (shown.Count == 0)
+        {
+            ImGui.TextDisabled(allFolders.Count == 0 ? "There are no folders yet." : "No folder is called that.");
+            return;
+        }
+        var height = Math.Min(shown.Count, 12) * ImGui.GetFrameHeightWithSpacing() + 2 * ImGui.GetStyle().WindowPadding.Y;
+        using var box = ImRaii.Child("all folders", new Vector2(0, height), true);
+        if (!box) return;
+        using var off = ImRaii.Disabled(!Config.ColorFolders);
+        foreach (var (path, now) in shown) DrawFolder(path, now);
+    }
+
+    private void DrawFolder(string path, Vector3? now)
+    {
+        using var id = ImRaii.PushId(path);
+        var kind = Config.Folders.Find(f => string.Equals(FolderFor(f.Kind), path, StringComparison.OrdinalIgnoreCase));
+        var own = kind == null ? Config.OwnColors.Find(o => string.Equals(o.Folder, path, StringComparison.OrdinalIgnoreCase)) : null;
+        var color = kind?.Color ?? own?.Color ?? now ?? Vector3.One;
+
+        // Searched folders stand on their own, so those show the whole way to them.
+        var indent = search.Length > 0 ? 0 : path.Count(l => l == '/') * ImGui.GetFrameHeight();
+        if (indent > 0) ImGui.Indent(indent);
+        if (ImGui.ColorEdit3("##color", ref color, ImGuiColorEditFlags.NoInputs | ImGuiColorEditFlags.PickerHueWheel | ImGuiColorEditFlags.NoTooltip))
+        {
+            if (kind != null) kind.Color = color;
+            else if (own != null) own.Color = color;
+            else Config.OwnColors.Add(new FolderColor { Folder = path, Color = color });
+            cleared.Remove(path);
+            (pickedColor, paintAt) = (true, DateTime.UtcNow.AddSeconds(0.5));
+        }
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Click to pick another color");
+        ImGui.SameLine();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(new Vector4(color, 1f), search.Length > 0 ? path : path[(path.LastIndexOf('/') + 1)..]);
+        if (own != null)
+        {
+            ImGui.SameLine();
+            if (ImGui.SmallButton("Reset"))
+            {
+                Config.OwnColors.Remove(own);
+                cleared.Add(path);
+                (pickedColor, paintAt) = (true, DateTime.UtcNow);
+            }
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Takes the color of the folder around it again, or Penumbra's own.");
+        }
+        if (indent > 0) ImGui.Unindent(indent);
     }
 
     /// <summary>The list of what would move was made for the folders from before.</summary>

@@ -75,6 +75,7 @@ Sorts your Penumbra mods into folders by what they change, each kind with its ow
 - Needs [Penumbra](https://github.com/xivdev/Penumbra). `/pmods` opens the window.
 - It looks at the game files a mod changes: hair, faces, bodies, clothes, jewelry, weapons, emotes and walks, job skills, minions and mounts, housing, interface, or sounds. The mod's name and creator don't matter.
 - Click a color to pick your own, and type any folder name you like. An empty name means that this kind stays where it is.
+- **All my folders** lists every folder in Penumbra, also the ones you made inside others, and each can have its own color. Mods in a folder inside the right one stay there when you sort.
 - New mods go to the right folder when you import them. You can switch that off.
 - **Look through my mods** shows what would move where. Nothing moves until you press **Move**, and **Put back** undoes the last time.
 - Got folders you sorted yourself? Name them under **Folders to leave alone**, or tick **Only mods that aren't in any folder yet**.
