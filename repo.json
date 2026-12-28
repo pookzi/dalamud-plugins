@@ -30,7 +30,7 @@
     "Author": "Pookzi",
     "Name": "Pookzi's Auto-Sorter",
     "InternalName": "PookziAutoSorter",
-    "AssemblyVersion": "1.0.0.0",
+    "AssemblyVersion": "1.0.0.1",
     "Description": "Sorts your Penumbra mods into folders by what they change: hair, outfits, animations and so on, each with its own color. New mods go to the right folder as soon as you import them, and it can sort all the mods you already have. Needs Penumbra.\n\n/pmods opens it.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/pookzi/dalamud-plugins",
@@ -45,7 +45,7 @@
     "Punchline": "Sorts your Penumbra mods into colored folders by what they change.",
     "AcceptsFeedback": true,
     "IconUrl": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/PookziAutoSorter/images/icon.png",
-    "LastUpdate": 1798426626,
+    "LastUpdate": 1798427631,
     "DownloadLinkInstall": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziAutoSorter/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziAutoSorter/latest.zip",
     "DownloadLinkTesting": "https://raw.githubusercontent.com/pookzi/dalamud-plugins/main/plugins/PookziAutoSorter/latest.zip"

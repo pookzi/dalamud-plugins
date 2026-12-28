@@ -12,11 +12,13 @@ public sealed class Plugin : IDalamudPlugin
 
     private readonly WindowSystem windows = new("PookziAutoSorter");
     private readonly SettingsWindow settings;
-    private readonly IModule module = new PookziAutoSorter.AutoSorter.AutoSorterModule();
+    private readonly IModule module;
 
     public Plugin(IDalamudPluginInterface pluginInterface)
     {
         pluginInterface.Create<Svc>();
+        // Only now: the module asks for Penumbra as soon as it is made, and that goes through Svc.
+        module = new PookziAutoSorter.AutoSorter.AutoSorterModule();
         settings = new SettingsWindow(module);
         windows.AddWindow(settings);
         module.Initialize(new ModuleHost { Windows = windows, OpenSettings = _ => settings.IsOpen = true });
