@@ -1,0 +1,10 @@
+{
+  "Author": "Pookzi",
+  "Name": "Pookzi's Auto-Sorter",
+  "Punchline": "Sorts your Penumbra mods into colored folders by what they change.",
+  "Description": "Sorts your Penumbra mods into folders by what they change: hair, outfits, animations and so on, each with its own color. New mods go to the right folder as soon as you import them, and it can sort all the mods you already have. Needs Penumbra.\n\n/pmods opens it.",
+  "Tags": [
+    "pookzi"
+  ],
+  "RepoUrl": ""
+}

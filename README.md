@@ -67,3 +67,17 @@ Your mounts, minions, emotes and glamour in one window, in the style of World of
 - Drops of gear come from [LuminaSupplemental](https://github.com/Critical-Impact/LuminaSupplemental) by Critical-Impact.
 
 Unlike the other plugins here, this one is under the [GNU General Public License, version 3](PookziCollections/LICENSE). [Credits](PookziCollections/CREDITS.txt).
+
+## Pookzi's Auto-Sorter
+
+Sorts your Penumbra mods into folders by what they change, each kind with its own color.
+
+- Needs [Penumbra](https://github.com/xivdev/Penumbra). `/pmods` opens the window.
+- It looks at the game files a mod changes: hair, faces, bodies, clothes, jewelry, weapons, emotes and walks, job skills, minions and mounts, housing, interface, or sounds. The mod's name and creator don't matter.
+- Click a color to pick your own, and type any folder name you like. An empty name means that this kind stays where it is.
+- New mods go to the right folder when you import them. You can switch that off.
+- **Look through my mods** shows what would move where. Nothing moves until you press **Move**, and **Put back** undoes the last time.
+- Got folders you sorted yourself? Name them under **Folders to leave alone**, or tick **Only mods that aren't in any folder yet**.
+- Penumbra has no official way for other plugins to color folders yet, so a Penumbra update can break the colors until this plugin is updated too. Sorting doesn't depend on that.
+
+This is not made by the Penumbra team. Please report problems with it here and not to them.
